@@ -7,6 +7,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 @Controller
 public class MakeMyTripController {
@@ -23,6 +24,20 @@ public class MakeMyTripController {
     public String index(){
         return "index";
     }
+    //for search
+    @GetMapping("/search")
+    public String searchTicket(){
+        return "search";
+    }
+    @GetMapping("/searchTicket")
+    public String getTicketBooking(@RequestParam("ticketId") String ticketId, Model model){
+        //get ticket logic
+        Ticket ticketBody = service.getBookingTicket(ticketId);
+        model.addAttribute("ticket",ticketBody);
+        return "search";
+    }
+
+    // for search result
     //post request
     @PostMapping("/ticket")
     public String bookTicket(Passenger request, Model model){
